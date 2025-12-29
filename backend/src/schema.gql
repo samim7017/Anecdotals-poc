@@ -1,0 +1,75 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Anecdotal {
+  behaviorType: BehaviorType!
+  createdAt: DateTime!
+  description: String!
+  grade: String!
+  id: ID!
+  location: String
+  status: Status!
+  studentName: String!
+  subject: String!
+  teacherName: String!
+  updatedAt: DateTime!
+}
+
+enum BehaviorType {
+  NEGATIVE
+  NEUTRAL
+  POSITIVE
+}
+
+input CreateAnecdotalInput {
+  behaviorType: BehaviorType!
+  description: String!
+  grade: String!
+  location: String
+  status: Status!
+  studentName: String!
+  subject: String!
+  teacherName: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input FilterAnecdotalInput {
+  behaviorType: BehaviorType
+  grade: String
+  status: Status
+  studentName: String
+  subject: String
+}
+
+type Mutation {
+  createAnecdotal(createAnecdotalInput: CreateAnecdotalInput!): Anecdotal!
+  deleteAnecdotal(id: Int!): Boolean!
+  updateAnecdotal(id: Int!, updateAnecdotalInput: UpdateAnecdotalInput!): Anecdotal!
+}
+
+type Query {
+  anecdotal(id: Int!): Anecdotal!
+  anecdotals(filter: FilterAnecdotalInput, limit: Int, offset: Int): [Anecdotal!]!
+}
+
+enum Status {
+  DRAFT
+  REVIEWED
+  SUBMITTED
+}
+
+input UpdateAnecdotalInput {
+  behaviorType: BehaviorType
+  description: String
+  grade: String
+  location: String
+  status: Status
+  studentName: String
+  subject: String
+  teacherName: String
+}
